@@ -46,6 +46,21 @@ void main() {
 
   PatchClashConfig config() => container.read(patchClashConfigProvider);
 
+  testWidgets('configures a serial probe and a longer timeout', (tester) async {
+    await pumpGeneralView(tester);
+    final l = currentAppLocalizations;
+    await tester.tap(find.text(l.delayTestConcurrency));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1'));
+    await tester.pumpAndSettle();
+    expect(container.read(appSettingProvider).delayTestConcurrency, 1);
+    await tester.tap(find.text(l.delayTestTimeout));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('30000 ms'));
+    await tester.pumpAndSettle();
+    expect(container.read(appSettingProvider).delayTestTimeout, 30000);
+  });
+
   testWidgets('lists no override until one is added', (tester) async {
     await pumpGeneralView(tester);
     final l = currentAppLocalizations;

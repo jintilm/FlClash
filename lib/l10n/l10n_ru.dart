@@ -589,6 +589,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get delayTestTimeout => 'Тайм-аут теста задержки';
 
   @override
+  String get delayTestConcurrency => 'Параллельные проверки задержки';
+
+  @override
   String get sync => 'Синхронизация';
 
   @override

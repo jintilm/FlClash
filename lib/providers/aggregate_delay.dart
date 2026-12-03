@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'app.dart';
 import 'config.dart';
 import 'core.dart';
+import 'delay_test.dart';
 import 'state.dart';
 
 part 'generated/aggregate_delay.g.dart';
@@ -25,9 +26,6 @@ class AggregateDelayResult {
 }
 
 @Riverpod(keepAlive: true)
-TaskPool aggregateDelayPool(Ref ref) => TaskPool(maxConcurrentDelayTests);
-
-@Riverpod(keepAlive: true)
 class AggregateDelayTest extends _$AggregateDelayTest {
   @override
   AggregateDelayResult build(String targetKey) {
@@ -44,7 +42,7 @@ class AggregateDelayTest extends _$AggregateDelayTest {
     if (isCurrent?.call() == false) return;
     final runRef = ref;
     final core = runRef.read(coreHandlerProvider);
-    final pool = runRef.read(aggregateDelayPoolProvider);
+    final pool = runRef.read(delayTestPoolProvider);
     final url = runRef.read(realTestUrlProvider(null));
     final timeout = runRef.read(appSettingProvider).delayTestTimeout;
     final previous = state;

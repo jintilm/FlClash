@@ -572,6 +572,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get delayTestTimeout => '지연 테스트 시간 제한';
 
   @override
+  String get delayTestConcurrency => '지연 테스트 동시 실행 수';
+
+  @override
   String get sync => '동기화';
 
   @override

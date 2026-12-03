@@ -67,6 +67,25 @@ class DelayTestTimeoutItem extends ConsumerWidget {
   }
 }
 
+class DelayTestConcurrencyItem extends ConsumerWidget {
+  const DelayTestConcurrencyItem({super.key});
+
+  @override
+  Widget build(BuildContext context, ref) {
+    return ConfigOptionsItem<int>(
+      title: (l) => l.delayTestConcurrency,
+      options: delayTestConcurrencyOptions,
+      textBuilder: (value) => '$value',
+      selector: appSettingProvider.select(
+        (state) => state.delayTestConcurrency,
+      ),
+      onChanged: (ref, value) => ref
+          .read(appSettingProvider.notifier)
+          .update((state) => state.copyWith(delayTestConcurrency: value)),
+    );
+  }
+}
+
 class PortItem extends ConsumerWidget {
   const PortItem({super.key});
 
@@ -330,6 +349,7 @@ class GeneralView extends ConsumerWidget {
   List<Widget> _connectionItems() {
     return [
       const DelayTestTimeoutItem(),
+      const DelayTestConcurrencyItem(),
       _clashToggle(
         title: (l) => l.alwaysFindProcess,
         select: (state) => state.findProcessMode == FindProcessMode.always,

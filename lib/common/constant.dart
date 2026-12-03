@@ -57,11 +57,15 @@ double systemTextScaleOf(BuildContext context) {
 /// How long, in milliseconds, the Core may spend on one manual delay test. It
 /// spends this twice in the worst case - once queueing for a slot, once on the
 /// probe itself - so the guard below has to outlast twice the longest option.
-const delayTestTimeoutOptions = [500, 1000, 2000, 5000, 8000];
+const delayTestTimeoutOptions = [500, 1000, 2000, 5000, 8000, 15000, 30000];
 
-const defaultDelayTestTimeout = 8000;
+const defaultDelayTestTimeout = 15000;
 
-const delayTestGuardDuration = Duration(seconds: 30);
+Duration delayTestGuardFor(int timeout) {
+  final guard = coreGuardFor(timeout);
+  const minimum = Duration(seconds: 30);
+  return guard < minimum ? minimum : guard;
+}
 
 const delayTimedOutValue = -1;
 
@@ -104,6 +108,8 @@ const coreConnectionWaitDuration = Duration(seconds: 10);
 /// Keep at or below the Core's delay-test concurrency (`delayTestConcurrency`
 /// in core/delay.go).
 const maxConcurrentDelayTests = 32;
+const delayTestConcurrencyOptions = [1, 4, 8, 10, 16, 20, 32];
+const defaultDelayTestConcurrency = 10;
 const maxConcurrentImports = 4;
 const maxConcurrentIconLoads = 8;
 

@@ -27,8 +27,6 @@ class _DelayTestJob {
 class ProxiesAction extends _$ProxiesAction {
   CoreController get _core => ref.read(coreHandlerProvider);
 
-  final TaskPool _delayTestPool = TaskPool(maxConcurrentDelayTests);
-
   final List<_DelayTestJob> _delayTestJobs = [];
 
   final List<Delay> _bufferedDelays = [];
@@ -397,6 +395,7 @@ class ProxiesAction extends _$ProxiesAction {
       return;
     }
     final pending = ref.read(pendingDelayTestsProvider.notifier);
+    final pool = ref.read(delayTestPoolProvider);
     final job = _DelayTestJob(
       targets.map((target) => target.key),
       Duration(milliseconds: ref.read(appSettingProvider).delayTestTimeout),
@@ -404,14 +403,12 @@ class ProxiesAction extends _$ProxiesAction {
     _delayTestJobs.add(job);
     // TaskPool.run starts a task synchronously while it has an idle slot.
     job.startedOnDispatch.addAll(
-      targets.take(_delayTestPool.idleSlots).map((target) => target.key),
+      targets.take(pool.idleSlots).map((target) => target.key),
     );
     pending.apply(acquired: job.held, started: job.startedOnDispatch);
     try {
       await Future.wait(
-        targets.map(
-          (target) => _delayTestPool.run(() => _runDelayTest(job, target)),
-        ),
+        targets.map((target) => pool.run(() => _runDelayTest(job, target))),
       );
     } finally {
       _delayTestJobs.remove(job);

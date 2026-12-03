@@ -213,7 +213,7 @@ abstract class CoreHandlerInterface {
       CoreMethod.proxyTestDelay,
       _model(Delay.fromJson),
       arguments: params.toJson(),
-      timeout: delayTestGuardDuration,
+      timeout: delayTestGuardFor(params.timeout),
     );
   }
 
@@ -225,7 +225,7 @@ abstract class CoreHandlerInterface {
     CoreMethod.proxyTestDraft,
     _model(Delay.fromJson),
     arguments: {'proxies': proxies, 'test-url': testUrl, 'timeout': timeout},
-    timeout: delayTestGuardDuration,
+    timeout: delayTestGuardFor(timeout),
   );
 
   Future<Map<int, String>> validateProxies(List<Map<String, dynamic>> proxies) {

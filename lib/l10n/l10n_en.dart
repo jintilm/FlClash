@@ -590,6 +590,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delayTestTimeout => 'Delay test timeout';
 
   @override
+  String get delayTestConcurrency => 'Delay test concurrency';
+
+  @override
   String get sync => 'Sync';
 
   @override

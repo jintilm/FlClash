@@ -32,7 +32,7 @@ class AggregateDelayButton extends ConsumerWidget {
                   ? l.aggregateUntested
                   : delay > 0
                   ? '$delay ms'
-                  : l.aggregateUnreachable,
+                  : delayFailureText(delay, l),
               style: AppTextStyle.caption1.of(context),
             ),
             if (result.error != null) InfoMessageButton(message: result.error!),

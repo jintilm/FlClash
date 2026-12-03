@@ -568,6 +568,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get delayTestTimeout => '延迟测试超时';
 
   @override
+  String get delayTestConcurrency => '测速并发数';
+
+  @override
   String get sync => '同步';
 
   @override

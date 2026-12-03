@@ -498,7 +498,7 @@ void main() {
         );
         final container = _delayContainer(buildContainer);
         final proxies = List.generate(
-          maxConcurrentDelayTests + 1,
+          defaultDelayTestConcurrency + 1,
           (index) => Proxy(name: 'HK-$index', type: 'ss'),
         );
         DelayTestPhase? phaseOf(int index) => container.read(
@@ -508,14 +508,17 @@ void main() {
         final run = actionOf(container).delayTest(proxies);
 
         expect(phaseOf(0), DelayTestPhase.running);
-        expect(phaseOf(maxConcurrentDelayTests - 1), DelayTestPhase.running);
-        expect(phaseOf(maxConcurrentDelayTests), DelayTestPhase.queued);
+        expect(
+          phaseOf(defaultDelayTestConcurrency - 1),
+          DelayTestPhase.running,
+        );
+        expect(phaseOf(defaultDelayTestConcurrency), DelayTestPhase.queued);
 
         answers['HK-0']!.completeError(TimeoutException('no answer'));
         await Future<void>.delayed(renderThrottleDuration * 2);
 
         expect(phaseOf(0), isNull);
-        expect(phaseOf(maxConcurrentDelayTests), DelayTestPhase.running);
+        expect(phaseOf(defaultDelayTestConcurrency), DelayTestPhase.running);
 
         for (final answer in answers.values) {
           if (!answer.isCompleted) {

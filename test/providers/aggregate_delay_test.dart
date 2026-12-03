@@ -39,7 +39,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
-        aggregateDelayPoolProvider.overrideWithValue(testPool),
+        delayTestPoolProvider.overrideWithValue(testPool),
         coreStatusProvider.overrideWithBuild((_, _) => CoreStatus.connected),
         realTestUrlProvider(
           null,
@@ -211,7 +211,7 @@ void main() {
         ),
       ).thenAnswer((_) => answer.future);
       final job = container.read(provider.notifier).test(target);
-      final pool = container.read(aggregateDelayPoolProvider);
+      final pool = container.read(delayTestPoolProvider);
       expect(pool.activeCount, 1);
       container.dispose();
       disposed = true;

@@ -9,48 +9,6 @@ part of '../aggregate_delay.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(aggregateDelayPool)
-final aggregateDelayPoolProvider = AggregateDelayPoolProvider._();
-
-final class AggregateDelayPoolProvider
-    extends $FunctionalProvider<TaskPool, TaskPool, TaskPool>
-    with $Provider<TaskPool> {
-  AggregateDelayPoolProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'aggregateDelayPoolProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$aggregateDelayPoolHash();
-
-  @$internal
-  @override
-  $ProviderElement<TaskPool> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  TaskPool create(Ref ref) {
-    return aggregateDelayPool(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(TaskPool value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<TaskPool>(value),
-    );
-  }
-}
-
-String _$aggregateDelayPoolHash() =>
-    r'9440c313ef41ad293e6e8ee0c0538939b5e4f092';
-
 @ProviderFor(AggregateDelayTest)
 final aggregateDelayTestProvider = AggregateDelayTestFamily._();
 
@@ -101,7 +59,7 @@ final class AggregateDelayTestProvider
 }
 
 String _$aggregateDelayTestHash() =>
-    r'46bce6601942a77f3f17cd70ce2e2494c716bbb1';
+    r'1ac19c63634f0305a4dbe9791f91c5496c9af6df';
 
 final class AggregateDelayTestFamily extends $Family
     with
